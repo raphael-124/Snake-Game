@@ -107,13 +107,20 @@
 
     // ============ UTILITY FUNCTIONS ============
     /**
-     * Generate random position on grid
+     * Generate random position on grid, avoiding the snake
      */
     function getRandomGridPosition() {
-      return {
-        x: Math.floor(Math.random() * (CONFIG.CANVAS_WIDTH / CONFIG.GRID_SIZE)) * CONFIG.GRID_SIZE,
-        y: Math.floor(Math.random() * (CONFIG.CANVAS_HEIGHT / CONFIG.GRID_SIZE)) * CONFIG.GRID_SIZE
-      };
+      let pos;
+      let attempts = 0;
+      const maxAttempts = 1000;
+      do {
+        pos = {
+          x: Math.floor(Math.random() * (CONFIG.CANVAS_WIDTH / CONFIG.GRID_SIZE)) * CONFIG.GRID_SIZE,
+          y: Math.floor(Math.random() * (CONFIG.CANVAS_HEIGHT / CONFIG.GRID_SIZE)) * CONFIG.GRID_SIZE
+        };
+        attempts++;
+      } while (isPositionInArray(pos, gameState.snake) && attempts < maxAttempts);
+      return pos;
     }
 
     /**
